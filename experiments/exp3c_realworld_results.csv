@@ -1,0 +1,26 @@
+id,category,comment,expected_sentiment,predicted_sentiment,predicted_label_id,confidence_pct,matches_expectation
+1,Clearly Positive,I absolutely love this product! Best purchase I have made all year.,Positive,Positive,2,99.48,True
+2,Clearly Positive,Customer support resolved my issue within minutes. Truly impressive service!,Positive,Positive,2,77.51,True
+3,Clearly Positive,"The new update is fast, clean, and super easy to use.",Positive,Positive,2,68.29,True
+4,Clearly Negative,This app crashes every single time I open it. Complete waste of money.,Negative,Negative,0,80.56,True
+5,Clearly Negative,Terrible experience from start to finish. I will never order from here again.,Negative,Negative,0,90.07,True
+6,Clearly Negative,The food arrived cold and the packaging was completely damaged.,Negative,Negative,0,69.03,True
+7,Neutral,The package was delivered to the front desk at 2:15 PM.,Neutral,Neutral,1,67.96,True
+8,Neutral,The quarterly meeting has been moved from Tuesday to Thursday morning.,Neutral,Neutral,1,61.83,True
+9,Neutral,This device weighs 420 grams and includes a USB-C cable in the box.,Neutral,Neutral,1,67.0,True
+10,Sarcastic,"Oh great, another two-hour flight delay. Just what I needed today!",Negative,Positive,2,90.27,False
+11,Sarcastic,"Wow, waiting 45 minutes on hold just to get disconnected is pure perfection.",Negative,Positive,2,54.72,False
+12,Sarcastic,Thanks a lot for shipping my fragile mug in a paper envelope with zero bubble wrap.,Negative,Positive,2,61.35,False
+13,Mixed Emotion,"The camera quality is stunning, but the battery barely lasts half a day.",Ambiguous,Neutral,1,40.54,N/A
+14,Mixed Emotion,"I enjoyed the storyline and acting, though the ending felt rushed and disappointing.",Ambiguous,Negative,0,50.01,N/A
+15,Very Short,Awesome!,Positive,Positive,2,99.74,True
+16,Very Short,Awful.,Negative,Negative,0,88.71,True
+17,Very Short,Okay.,Neutral,Neutral,1,57.65,True
+18,Long,"I have been using this software daily for the past six months for both work and personal projects. Overall, the interface is intuitive, syncing across devices is reliable, and the recent performance improvements made loading large files noticeably faster. I definitely recommend it to anyone looking for a dependable tool.",Positive,Positive,2,48.82,True
+19,Long,"After waiting nearly three weeks for delivery, the item finally arrived with missing parts and scratched surfaces. When I contacted the help center, I got passed between three different agents and still have not received a refund or replacement. This has been one of the most frustrating shopping experiences I have ever dealt with.",Negative,Negative,0,94.55,True
+20,Slang / Informal,"ngl this new album slaps, been on repeat all day fr",Positive,Neutral,1,60.39,False
+21,Slang / Informal,"bruh this update is straight up trash, laggy af rn",Negative,Negative,0,61.25,True
+22,Negation,"I do not like the new design at all, and it is not helpful.",Negative,Negative,0,80.36,True
+23,Negation,"Not bad at all! Honestly, I didn't expect it to work this smoothly.",Positive,Negative,0,93.02,False
+24,Punctuation & Emojis,YESSS!! Finally got the job offer!! 🎉🥳❤️,Positive,Positive,2,94.41,True
+25,Punctuation & Emojis,Seriously?! Still broken after the patch?! 😡👎💔,Negative,Negative,0,61.7,True

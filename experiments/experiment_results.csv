@@ -1,0 +1,8 @@
+exp_id,name,train_acc,train_macro_f1,val_acc,val_macro_f1,overfit_acc_gap,overfit_f1_gap,neg_precision,neg_recall,neg_f1,neu_precision,neu_recall,neu_f1,pos_precision,pos_recall,pos_f1,fit_seconds,artifact_mb
+exp0_baseline,"Baseline (v1 clean, word 1-2, class_weight=None, C=2.0)",0.8791,0.8654,0.6835,0.644,0.1956,0.2214,0.5983,0.4391,0.5065,0.6471,0.7468,0.6934,0.7565,0.7094,0.7322,5.13,2.99
+exp1_class_weight_balanced,"Exp 1: Class Weighting (v1 clean, word 1-2, class_weight='balanced', C=2.0)",0.8791,0.8773,0.6675,0.644,0.2116,0.2333,0.4678,0.6282,0.5363,0.6851,0.641,0.6623,0.7578,0.7106,0.7335,6.7,2.99
+exp2a_preprocess_unweighted,"Exp 2a: Better Preprocessing (v2 clean + emoji/punct tokens, class_weight=None, C=2.0)",0.88,0.8664,0.681,0.6386,0.199,0.2279,0.5893,0.4231,0.4925,0.6508,0.7376,0.6915,0.7446,0.7192,0.7317,6.86,2.98
+exp2b_preprocess_balanced,"Exp 2b: Better Preprocessing + Balanced (v2 clean + emoji/punct, class_weight='balanced', C=2.0)",0.8798,0.8773,0.668,0.645,0.2118,0.2323,0.4747,0.6314,0.542,0.6894,0.6283,0.6574,0.7478,0.7241,0.7357,5.75,2.98
+exp3a_char_ngrams_unweighted,"Exp 3a: Word + Char N-grams (v1 clean, word 1-2 + char_wb 3-5, class_weight=None, C=2.0)",0.9194,0.9127,0.697,0.6596,0.2224,0.2531,0.6118,0.4647,0.5282,0.6667,0.748,0.705,0.7602,0.7314,0.7455,25.7,5.77
+exp3b_combined_balanced_c2,"Exp 3b: Combined (v2 clean + word 1-2 + char_wb 3-5 + balanced, C=2.0)",0.9138,0.9125,0.695,0.6729,0.2188,0.2396,0.5074,0.6635,0.575,0.7155,0.6513,0.6819,0.7703,0.7534,0.7617,26.59,5.76
+exp3c_combined_balanced_c1,"Exp 3c: Combined Regularized (v2 clean + word 1-2 + char_wb 3-5 + balanced, C=1.0)",0.8648,0.862,0.6945,0.6745,0.1703,0.1874,0.4977,0.6987,0.5813,0.7227,0.6479,0.6833,0.7765,0.7424,0.7591,24.57,5.76

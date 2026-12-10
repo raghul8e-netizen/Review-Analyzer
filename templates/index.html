@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-wrapper">
+        <header class="header">
+            <div class="header-content">
+                <h1>Sentiment Analyzer</h1>
+                <p class="subtitle">
+                    Three-class sentiment classification powered by TF-IDF &amp; Logistic Regression
+                </p>
+            </div>
+            <div class="legend" aria-label="Sentiment color legend">
+                <span class="legend-item legend-positive">Positive</span>
+                <span class="legend-item legend-neutral">Neutral / Moderate</span>
+                <span class="legend-item legend-negative">Negative</span>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Left Column: Input + Prediction Result -->
+            <section class="card analyzer-card" aria-labelledby="analyze-heading">
+                <div class="card-header">
+                    <h2 id="analyze-heading">Analyze a Comment</h2>
+                    <span class="char-count" id="char-count">0 characters</span>
+                </div>
+
+                <form id="sentiment-form" novalidate>
+                    <label for="comment-input" class="sr-only">Enter comment text</label>
+                    <textarea
+                        id="comment-input"
+                        name="comment"
+                        rows="5"
+                        placeholder="Type or paste a comment to analyze its sentiment..."
+                        aria-describedby="error-banner"
+                    ></textarea>
+
+                    <div id="error-banner" class="error-banner hidden" role="alert"></div>
+
+                    <div class="button-row">
+                        <button type="submit" id="analyze-btn" class="btn btn-primary">
+                            <span class="btn-spinner hidden" id="btn-spinner" aria-hidden="true"></span>
+                            <span id="btn-label">Analyze</span>
+                        </button>
+                        <button type="button" id="clear-btn" class="btn btn-secondary">Clear</button>
+                    </div>
+                </form>
+
+                <!-- Loading State -->
+                <div id="loading-state" class="loading-state hidden" aria-live="polite">
+                    <div class="loader-bar"></div>
+                    <p>Analyzing sentiment with trained model...</p>
+                </div>
+
+                <!-- Prediction Result -->
+                <div id="result-card" class="result-card hidden" aria-live="polite">
+                    <div class="result-top">
+                        <div>
+                            <span class="result-eyebrow">Predicted Sentiment</span>
+                            <div class="result-title-row">
+                                <span id="sentiment-badge" class="sentiment-badge">Positive</span>
+                                <span id="label-id-tag" class="label-id-tag">Label 2</span>
+                            </div>
+                        </div>
+                        <div class="confidence-readout">
+                            <span class="result-eyebrow">Confidence</span>
+                            <strong id="confidence-value" class="confidence-value">0.00%</strong>
+                        </div>
+                    </div>
+
+                    <div class="confidence-meter-group">
+                        <div class="confidence-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="confidence-progressbar">
+                            <div id="confidence-fill" class="confidence-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="probabilities-breakdown" id="probabilities-breakdown">
+                        <!-- Per-class probability rows rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Statistics + History -->
+            <div class="side-column">
+                <section class="card stats-card" aria-labelledby="stats-heading">
+                    <div class="card-header">
+                        <h2 id="stats-heading">Session Statistics</h2>
+                        <span class="total-pill" id="total-count">0 analyzed</span>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-box stat-positive">
+                            <span class="stat-label">Positive</span>
+                            <strong class="stat-number" id="stat-positive">0</strong>
+                            <span class="stat-pct" id="pct-positive">0%</span>
+                        </div>
+                        <div class="stat-box stat-neutral">
+                            <span class="stat-label">Neutral / Moderate</span>
+                            <strong class="stat-number" id="stat-neutral">0</strong>
+                            <span class="stat-pct" id="pct-neutral">0%</span>
+                        </div>
+                        <div class="stat-box stat-negative">
+                            <span class="stat-label">Negative</span>
+                            <strong class="stat-number" id="stat-negative">0</strong>
+                            <span class="stat-pct" id="pct-negative">0%</span>
+                        </div>
+                    </div>
+
+                    <div class="distribution-bar" aria-label="Sentiment distribution bar">
+                        <div id="dist-positive" class="dist-segment dist-positive" style="width: 0%"></div>
+                        <div id="dist-neutral" class="dist-segment dist-neutral" style="width: 0%"></div>
+                        <div id="dist-negative" class="dist-segment dist-negative" style="width: 0%"></div>
+                    </div>
+                </section>
+
+                <section class="card history-card" aria-labelledby="history-heading">
+                    <div class="card-header">
+                        <h2 id="history-heading">Analysis History</h2>
+                        <button type="button" id="clear-history-btn" class="btn-link hidden">Clear History</button>
+                    </div>
+
+                    <div id="history-empty" class="history-empty">
+                        No comments analyzed yet. Submit a comment to view history here.
+                    </div>
+                    <ul id="history-list" class="history-list"></ul>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
